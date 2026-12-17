@@ -1,0 +1,164 @@
+<Window x:Class="BoringNotch.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Boring Notch Settings" Width="720" Height="520" MinWidth="640" MinHeight="440"
+        WindowStartupLocation="CenterScreen" Background="#FFF5F5F7">
+
+    <Window.Resources>
+        <Style TargetType="CheckBox">
+            <Setter Property="Margin" Value="0,6,0,0"/>
+        </Style>
+        <Style x:Key="Header" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
+        <Style x:Key="Label" TargetType="TextBlock">
+            <Setter Property="Margin" Value="0,14,0,2"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style x:Key="Note" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#FF6E6E73"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="0,2,0,0"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="170"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <ListBox x:Name="Nav" Grid.Column="0" Margin="10" BorderThickness="0" Background="Transparent"
+                 SelectedIndex="0" SelectionChanged="Nav_SelectionChanged" FontSize="14">
+            <ListBoxItem Padding="10,8">General</ListBoxItem>
+            <ListBoxItem Padding="10,8">Appearance</ListBoxItem>
+            <ListBoxItem Padding="10,8">Media</ListBoxItem>
+            <ListBoxItem Padding="10,8">Battery &amp; HUD</ListBoxItem>
+            <ListBoxItem Padding="10,8">Shelf</ListBoxItem>
+            <ListBoxItem Padding="10,8">Calendar</ListBoxItem>
+            <ListBoxItem Padding="10,8">About</ListBoxItem>
+        </ListBox>
+
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" Margin="0,0,0,0">
+            <Grid Margin="10,16,24,20">
+
+                <!-- General -->
+                <StackPanel x:Name="PanelGeneral">
+                    <TextBlock Style="{StaticResource Header}" Text="General"/>
+                    <CheckBox Content="Launch at login" IsChecked="{Binding LaunchAtLogin, Mode=TwoWay}"/>
+                    <CheckBox Content="Open notch on hover" IsChecked="{Binding OpenOnHover, Mode=TwoWay}"/>
+
+                    <TextBlock Style="{StaticResource Label}" Text="Minimum hover duration"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Slider Width="220" Minimum="0.05" Maximum="1.5" TickFrequency="0.05" IsSnapToTickEnabled="True"
+                                Value="{Binding MinimumHoverDuration, Mode=TwoWay}"/>
+                        <TextBlock Margin="10,0,0,0" Text="{Binding MinimumHoverDuration, StringFormat={}{0:0.00} s}"/>
+                    </StackPanel>
+
+                    <CheckBox Content="Mouse-wheel gestures (scroll down to open, scroll up to close)"
+                              IsChecked="{Binding EnableGestures, Mode=TwoWay}"/>
+
+                    <TextBlock Style="{StaticResource Label}" Text="Hide the notch in fullscreen"/>
+                    <ComboBox x:Name="HideCombo" Width="220" HorizontalAlignment="Left" SelectionChanged="HideCombo_Changed">
+                        <ComboBoxItem Tag="Always" Content="Always"/>
+                        <ComboBoxItem Tag="NowPlayingOnly" Content="Only while media is playing"/>
+                        <ComboBoxItem Tag="Never" Content="Never"/>
+                    </ComboBox>
+
+                    <CheckBox Content="Hide from screen recording and screenshots"
+                              IsChecked="{Binding HideFromScreenRecording, Mode=TwoWay}" Margin="0,16,0,0"/>
+                </StackPanel>
+
+                <!-- Appearance -->
+                <StackPanel x:Name="PanelAppearance" Visibility="Collapsed">
+                    <TextBlock Style="{StaticResource Header}" Text="Appearance"/>
+
+                    <TextBlock Style="{StaticResource Label}" Text="Closed notch width"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Slider Width="220" Minimum="120" Maximum="360" TickFrequency="5" IsSnapToTickEnabled="True"
+                                Value="{Binding ClosedWidth, Mode=TwoWay}"/>
+                        <TextBlock Margin="10,0,0,0" Text="{Binding ClosedWidth, StringFormat={}{0:0} px}"/>
+                    </StackPanel>
+
+                    <TextBlock Style="{StaticResource Label}" Text="Closed notch height"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Slider Width="220" Minimum="20" Maximum="56" TickFrequency="1" IsSnapToTickEnabled="True"
+                                Value="{Binding ClosedHeight, Mode=TwoWay}"/>
+                        <TextBlock Margin="10,0,0,0" Text="{Binding ClosedHeight, StringFormat={}{0:0} px}"/>
+                    </StackPanel>
+
+                    <CheckBox Content="Scale corner radius when opening" IsChecked="{Binding CornerRadiusScaling, Mode=TwoWay}" Margin="0,16,0,0"/>
+                    <CheckBox Content="Drop shadow" IsChecked="{Binding EnableShadow, Mode=TwoWay}"/>
+                    <CheckBox Content="Album-art lighting effect" IsChecked="{Binding LightingEffect, Mode=TwoWay}"/>
+                </StackPanel>
+
+                <!-- Media -->
+                <StackPanel x:Name="PanelMedia" Visibility="Collapsed">
+                    <TextBlock Style="{StaticResource Header}" Text="Media"/>
+                    <TextBlock Style="{StaticResource Note}"
+                               Text="Boring Notch shows whatever Windows reports as the current media session: Spotify, Apple Music, YouTube Music or any video/music site in a browser, VLC and more."/>
+                    <CheckBox Content="Show music visualizer" IsChecked="{Binding UseMusicVisualizer, Mode=TwoWay}" Margin="0,12,0,0"/>
+                    <CheckBox Content="Colour the visualizer and progress bar from the album art" IsChecked="{Binding ColoredSpectrogram, Mode=TwoWay}"/>
+                    <CheckBox Content="Show shuffle and repeat buttons" IsChecked="{Binding ShowShuffleAndRepeat, Mode=TwoWay}"/>
+                    <CheckBox Content="Sneak peek: briefly show the song title when the track changes"
+                              IsChecked="{Binding EnableSneakPeek, Mode=TwoWay}"/>
+
+                    <TextBlock Style="{StaticResource Label}" Text="Sneak peek duration"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Slider Width="220" Minimum="1" Maximum="10" TickFrequency="0.5" IsSnapToTickEnabled="True"
+                                Value="{Binding WaitInterval, Mode=TwoWay}"/>
+                        <TextBlock Margin="10,0,0,0" Text="{Binding WaitInterval, StringFormat={}{0:0.0} s}"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Battery & HUD -->
+                <StackPanel x:Name="PanelBattery" Visibility="Collapsed">
+                    <TextBlock Style="{StaticResource Header}" Text="Battery &amp; HUD"/>
+                    <CheckBox Content="Show battery indicator" IsChecked="{Binding ShowBatteryIndicator, Mode=TwoWay}"/>
+                    <CheckBox Content="Show battery percentage" IsChecked="{Binding ShowBatteryPercentage, Mode=TwoWay}"/>
+                    <CheckBox Content="Show charging bolt" IsChecked="{Binding ShowPowerStatusIcons, Mode=TwoWay}"/>
+                    <CheckBox Content="Show a notification when the charger is plugged in / removed"
+                              IsChecked="{Binding ShowPowerStatusNotifications, Mode=TwoWay}"/>
+
+                    <CheckBox Content="Show volume changes in the notch" IsChecked="{Binding HudReplacement, Mode=TwoWay}" Margin="0,18,0,0"/>
+                    <TextBlock Style="{StaticResource Note}"
+                               Text="Windows does not let apps hide its own volume pop-up, so both will appear."/>
+                </StackPanel>
+
+                <!-- Shelf -->
+                <StackPanel x:Name="PanelShelf" Visibility="Collapsed">
+                    <TextBlock Style="{StaticResource Header}" Text="Shelf"/>
+                    <CheckBox Content="Enable shelf (drop files on the notch to park them)" IsChecked="{Binding BoringShelf, Mode=TwoWay}"/>
+                    <CheckBox Content="Always copy when dragging out (never move)" IsChecked="{Binding CopyOnDrag, Mode=TwoWay}"/>
+                    <CheckBox Content="Remove items from the shelf after dragging them out" IsChecked="{Binding AutoRemoveShelfItems, Mode=TwoWay}"/>
+                    <Button Content="Clear shelf" Width="110" HorizontalAlignment="Left" Margin="0,16,0,0" Padding="0,5" Click="ClearShelf_Click"/>
+                </StackPanel>
+
+                <!-- Calendar -->
+                <StackPanel x:Name="PanelCalendar" Visibility="Collapsed">
+                    <TextBlock Style="{StaticResource Header}" Text="Calendar"/>
+                    <CheckBox Content="Show the calendar tab" IsChecked="{Binding ShowCalendar, Mode=TwoWay}"/>
+                    <TextBlock Style="{StaticResource Note}"
+                               Text="The Windows version shows a week strip with a shortcut to your calendar app. Event and reminder sync is not available yet."/>
+                </StackPanel>
+
+                <!-- About -->
+                <StackPanel x:Name="PanelAbout" Visibility="Collapsed">
+                    <TextBlock Style="{StaticResource Header}" Text="About"/>
+                    <TextBlock FontSize="16" FontWeight="SemiBold" Text="Boring Notch for Windows"/>
+                    <TextBlock Style="{StaticResource Note}"
+                               Text="A Windows port of Boring Notch (TheBoredTeam/boring.notch), which turns the MacBook notch into a dynamic island. This version lives at the top-centre of your screen."/>
+                    <TextBlock Style="{StaticResource Note}" Margin="0,10,0,0"
+                               Text="Licensed under GPL-3.0, like the original project."/>
+                    <TextBlock Style="{StaticResource Label}" Text="Files"/>
+                    <TextBlock x:Name="FolderText" Style="{StaticResource Note}"/>
+                    <Button Content="Open settings folder" Width="150" HorizontalAlignment="Left" Margin="0,8,0,0" Padding="0,5" Click="OpenFolder_Click"/>
+                </StackPanel>
+
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</Window>
